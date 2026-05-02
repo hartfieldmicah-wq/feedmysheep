@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feed My Sheep</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-deep: #1b4d2e;
+    --green-mid: #2e7d32;
+    --green-bright: #43a047;
+    --green-light: #c8e6c9;
+    --green-pale: #f1f8f2;
+    --white: #ffffff;
+    --ink: #1a2e1c;
+    --muted: #6b8c71;
+    --border: #d4e8d6;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(160deg, #1b4d2e 0%, #2e7d32 55%, #43a047 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 30%, rgba(255,255,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-svg {
+    width: 110px;
+    height: 110px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.18));
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    font-weight: 400;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 20px;
+    flex-wrap: wrap;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(27,77,46,0.07);
+  }
+
+  .nav-btn {
+    border: none;
+    padding: 11px 28px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    color: rgba(255,255,255,0.82);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 14px rgba(46,125,50,0.18);
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-bright));
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(46,125,50,0.32);
+    transform: translateY(-1px);
+  }
+
+  /* ── PAGES ── */
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .page { display: none; animation: fadeUp 0.5s ease forwards; }
+  .page.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1.2;
+  }
+  .section-header .underline {
+    display: inline-block;
+    width: 60px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-bright));
+    margin-top: 12px;
+  }
+
+  /* ── MISSION ── */
+  .mission-card {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 44px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mission-card::before {
+    content: '✝';
+    position: absolute;
+    top: -10px;
+    right: 28px;
+    font-size: 7rem;
+    color: var(--green-light);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .mission-card p {
+    font-size: 1.13rem;
+    line-height: 2;
+    color: var(--ink);
+    font-weight: 300;
+    max-width: 680px;
+  }
+  .mission-card p strong {
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+  .verse {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-wrap {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .roadmap-svg-wrap {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    width: 60px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .steps-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 0;
+    padding: 18px 0;
+  }
+  .step:nth-child(odd) {
+    flex-direction: row;
+    padding-right: calc(50% + 40px);
+  }
+  .step:nth-child(even) {
+    flex-direction: row-reverse;
+    padding-left: calc(50% + 40px);
+  }
+
+  .step-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 6px 20px rgba(27,77,46,0.07);
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    flex: 1;
+  }
+  .step-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(27,77,46,0.13);
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--green-bright);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .step-card p {
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .step-last .step-card {
+    background: linear-gradient(135deg, var(--green-deep), var(--green-bright));
+    border-color: transparent;
+    color: white;
+    text-align: center;
+  }
+  .step-last .step-card p {
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .step-last .step-num { color: rgba(255,255,255,0.7); }
+
+  /* ── MEMBERS ── */
+  .members-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  @media (max-width: 600px) {
+    .members-grid { grid-template-columns: 1fr; }
+    .step:nth-child(odd) { flex-direction: column; padding-right: 0; padding-left: 80px; }
+    .step:nth-child(even) { flex-direction: column; padding-left: 80px; }
+    .mission-card { padding: 30px 22px; }
+    h1 { font-size: 2.2rem; }
+  }
+
+  .member-card {
+    background: var(--green-pale);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .member-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(27,77,46,0.11);
+  }
+  .member-card::after {
+    content: '✝';
+    position: absolute;
+    bottom: 8px;
+    right: 16px;
+    font-size: 3rem;
+    color: var(--green-light);
+    pointer-events: none;
+  }
+  .member-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin-bottom: 10px;
+  }
+  .member-about {
+    font-size: 0.93rem;
+    line-height: 1.75;
+    color: #4a6550;
+    font-weight: 300;
+  }
+  .placeholder {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .member-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    border-top: 1px solid var(--border);
+    background: var(--green-pale);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <!-- Minimalist cross logo -->
+    <svg class="logo-svg" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <line x1="55" y1="10" x2="55" y2="100" stroke="white" stroke-width="9" stroke-linecap="round"/>
+      <line x1="22" y1="36" x2="88" y2="36" stroke="white" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>Feed My Sheep</h1>
+      <p class="tagline">John 21:17 · Sharing His Love</p>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <button class="nav-btn active" onclick="showPage('mission', this)">Our Mission</button>
+  <button class="nav-btn" onclick="showPage('roadmap', this)">Roadmap</button>
+  <button class="nav-btn" onclick="showPage('members', this)">Members</button>
+</nav>
+
+<!-- CONTENT -->
+<div class="wrap">
+
+  <!-- OUR MISSION -->
+  <section id="mission" class="page active">
+    <div class="section-header">
+      <h2>Our Mission</h2>
+      <span class="underline"></span>
+    </div>
+    <div class="mission-card">
+      <p>
+        We are on a <strong>heartfelt mission to spread the love of Jesus Christ</strong> to every person we are blessed to encounter. We believe wholeheartedly in sharing the Gospel — the good news of the salvation, grace, and new life that Jesus freely offers to every one of His children. No one is too lost, too broken, or too far gone for the love of God, and we carry that truth with us wherever we go.
+        <br><br>
+        Through service, prayer, genuine relationships, and bold outreach, we seek to be a steady light in our community and beyond. We desire to encourage the discouraged, walk alongside the hurting, and lovingly lead people toward the peace and freedom that can only be found in Christ. We go not out of obligation, but out of <strong>overflowing joy and gratitude</strong> for what He has done in our own lives.
+        <br><br>
+        With humility, compassion, and faith, we want our every word and action to reflect His goodness — so that hearts may be softened, lives renewed, and His kingdom grown one precious soul at a time.
+      </p>
+      <p class="verse">"He said to him the third time, 'Simon, son of John, do you love me?' Peter said to him, 'Lord, you know everything; you know that I love you.' Jesus said to him, 'Feed my sheep.'" — John 21:17</p>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" class="page">
+    <div class="section-header">
+      <h2>Roadmap</h2>
+      <span class="underline"></span>
+      <p style="color:var(--muted);margin-top:10px;font-size:0.95rem;">Where God is taking us, step by step.</p>
+    </div>
+
+    <div class="roadmap-wrap" id="roadmapWrap">
+      <!-- SVG path drawn by JS -->
+      <div class="roadmap-svg-wrap" id="svgWrap"></div>
+
+      <div class="steps-list" id="stepsList">
+
+        <div class="step">
+          <div class="step-card">
+            <div class="step-num">Step 01</div>
+            <p>Meet with <strong>Anchor Point Church</strong> to share our vision, discuss our plans, and seek the support and covering we need to move forward in faith.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-card">
+            <div class="step-num">Step 02</div>
+            <p>Reach out to <strong>pastors and churches</strong> we already have relationships with, casting the vision and building a network of like-minded believers ready to move.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-card">
+            <div class="step-num">Step 03</div>
+            <p><strong>Document our next evangelism day</strong> — capturing stories, moments, and the fruit of stepping out in faith so others can see what God is doing.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-card">
+            <div class="step-num">Step 04</div>
+            <p>Produce a <strong>short documentary</strong> from our evangelism day to share with partner churches — inspiring others to go and do likewise.</p>
+          </div>
+        </div>
+
+        <div class="step step-last">
+          <div class="step-card">
+            <div class="step-num">Step 05 · The Goal</div>
+            <p>🕊️ Spread God's Love — and watch Him do exceedingly abundantly above all we could ask or imagine.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section id="members" class="page">
+    <div class="section-header">
+      <h2>Members</h2>
+      <span class="underline"></span>
+      <p style="color:var(--muted);margin-top:10px;font-size:0.95rem;">The people God has gathered for this mission.</p>
+    </div>
+    <div class="members-grid">
+
+      <div class="member-card">
+        <span class="member-badge">Founder</span>
+        <div class="member-name">Stefan Funk</div>
+        <p class="member-about"><em class="placeholder">The GOAT. ✝ — Send Stefan an about section and we'll add it in!</em></p>
+      </div>
+
+      <div class="member-card">
+        <span class="member-badge">Member</span>
+        <div class="member-name">Bre Funk</div>
+        <p class="member-about"><em class="placeholder">Send Bre an about section and we'll add it in!</em></p>
+      </div>
+
+      <div class="member-card">
+        <span class="member-badge">Member</span>
+        <div class="member-name">Gabby Moore</div>
+        <p class="member-about">18 years old, born and raised in the beautiful state of Colorado. Gabby has always carried a deep heart for the homeless and those the world tends to overlook. She fully surrendered her life to Jesus at the age of 15 and hasn't looked back since. She loves the outdoors, staying active, and living life to the fullest for His glory.</p>
+      </div>
+
+      <div class="member-card">
+        <span class="member-badge">Member</span>
+        <div class="member-name">Micah Hartfield</div>
+        <p class="member-about">19 years old and a lifelong follower of Christ. In 2025, Micah took a bold step of faith and attended Bible School in England, deepening his roots in the Word and his love for God. He's passionate about Colorado, about people, and about boldly sharing his faith wherever life takes him.</p>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>Made with faith, hope, and love &nbsp;✝&nbsp; — Feed My Sheep Ministry</footer>
+
+<script>
+  // ── PAGE SWITCHING ──
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (id === 'roadmap') setTimeout(drawRoadPath, 50);
+  }
+
+  // ── DRAW S-CURVE + CROSS ON ROADMAP ──
+  function drawRoadPath() {
+    const wrap = document.getElementById('roadmapWrap');
+    const svgWrap = document.getElementById('svgWrap');
+    svgWrap.innerHTML = '';
+
+    const steps = document.querySelectorAll('#stepsList .step');
+    if (!steps.length) return;
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const totalH = wrap.offsetHeight;
+
+    // Build SVG
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 60 ${totalH}`);
+    svg.style.width = '60px';
+    svg.style.height = totalH + 'px';
+
+    // Gather dot positions (center of each card)
+    const points = [];
+    steps.forEach(step => {
+      const rect = step.getBoundingClientRect();
+      const y = rect.top - wrapRect.top + rect.height / 2;
+      points.push(y);
+    });
+
+    const cx = 30; // center x of SVG
+
+    // Build smooth path through all points
+    let d = `M ${cx} ${points[0]}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const y0 = points[i];
+      const y1 = points[i + 1];
+      const mid = (y0 + y1) / 2;
+      d += ` C ${cx} ${mid}, ${cx} ${mid}, ${cx} ${y1}`;
+    }
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#43a047');
+    path.setAttribute('stroke-width', '3');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-dasharray', '6 5');
+    path.setAttribute('opacity', '0.6');
+    svg.appendChild(path);
+
+    // Cross at the end
+    const lastY = points[points.length - 1] + 28;
+    const crossColor = '#2e7d32';
+    const vLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    vLine.setAttribute('x1', cx); vLine.setAttribute('y1', lastY - 14);
+    vLine.setAttribute('x2', cx); vLine.setAttribute('y2', lastY + 14);
+    vLine.setAttribute('stroke', crossColor); vLine.setAttribute('stroke-width', '4');
+    vLine.setAttribute('stroke-linecap', 'round');
+
+    const hLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    hLine.setAttribute('x1', cx - 10); hLine.setAttribute('y1', lastY - 3);
+    hLine.setAttribute('x2', cx + 10); hLine.setAttribute('y2', lastY - 3);
+    hLine.setAttribute('stroke', crossColor); hLine.setAttribute('stroke-width', '4');
+    hLine.setAttribute('stroke-linecap', 'round');
+
+    svg.appendChild(vLine);
+    svg.appendChild(hLine);
+
+    // Dots at each step
+    points.forEach(y => {
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', cx); circle.setAttribute('cy', y);
+      circle.setAttribute('r', '5');
+      circle.setAttribute('fill', '#2e7d32');
+      circle.setAttribute('stroke', 'white');
+      circle.setAttribute('stroke-width', '2');
+      svg.appendChild(circle);
+    });
+
+    svgWrap.appendChild(svg);
+  }
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('roadmap').classList.contains('active')) drawRoadPath();
+  });
+</script>
+</body>
+</html>
